@@ -1,4 +1,166 @@
+<<<<<<< Updated upstream
 # AWS Private API Gateway Misconfiguration Scanner
+=======
+# APIWatchDog
+
+AWS API Gateway Security Scanner - A comprehensive tool for scanning AWS API Gateways for security misconfigurations.
+
+## Project Structure
+
+The project has been modularized into the following structure:
+
+```
+├── src/                          # Main source code directory
+│   ├── __init__.py              # Package initialization
+│   ├── main.py                  # Main entry point and CLI handling
+│   ├── config.py                # Configuration and constants
+│   ├── aws_client.py            # AWS client management and authentication
+│   ├── permissions.py           # Permission checking functionality
+│   ├── scanner.py               # Main scanner orchestration
+│   ├── waf_manager.py           # WAF-related operations
+│   ├── output.py                # Output formatting and export
+│   ├── utils.py                 # Utility functions for security analysis
+│   └── analyzers/               # Analyzer modules
+│       ├── __init__.py
+│       ├── rest_api.py          # REST API (v1) analyzer
+│       ├── http_api.py          # HTTP API (v2) analyzer
+│       └── infrastructure.py    # Infrastructure components analyzer
+├── main.py                      # Root entry point
+├── setup.py                     # Package setup configuration
+├── requirements.txt             # Python dependencies
+└── README.md                    # This file
+```
+
+## Features
+
+- **REST API (v1) Analysis**: Comprehensive security scanning of REST APIs
+- **HTTP API (v2) Analysis**: Security analysis for HTTP APIs
+- **Infrastructure Analysis**: Custom domains, API keys, VPC endpoints
+- **WAF Integration**: Web Application Firewall association checking
+- **Multi-region Support**: Scan across multiple AWS regions
+- **Parallel Processing**: Efficient concurrent scanning
+- **Multiple Output Formats**: JSON and CSV export options
+- **Rich Console Output**: Beautiful terminal output with color coding
+
+## Installation
+
+### Using pip (recommended)
+
+```bash
+pip install -r requirements.txt
+```
+
+### Using setup.py
+
+```bash
+python setup.py install
+```
+
+## Usage
+
+### Basic Usage
+
+```bash
+# Scan all regions with default credentials
+python main.py
+
+# Scan specific regions
+python main.py --region us-east-1 us-west-2
+
+# Use specific AWS profile
+python main.py --profile my-aws-profile
+
+# Export results to JSON
+python main.py --export json --output scan_results.json
+
+# Verbose logging
+python main.py --verbose
+```
+
+### Authentication Options
+
+```bash
+# Using AWS profile
+python main.py --profile production
+
+# Using access keys
+python main.py --access-key AKIA... --secret-key ...
+
+# Using session token (for temporary credentials)
+python main.py --access-key AKIA... --secret-key ... --session-token ...
+```
+
+## Security Checks
+
+### REST API (v1) Checks
+- Unauthenticated endpoints
+- Private API resource policies
+- WAF protection status
+- X-Ray tracing configuration
+- CORS misconfigurations
+- Lambda integration security
+- SSRF vulnerabilities in integrations
+- MOCK integration usage
+
+### HTTP API (v2) Checks
+- Route authentication
+- WAF protection status
+- Default route security
+
+### Infrastructure Checks
+- Custom domain TLS policies
+- API key rotation (age > 90 days)
+- VPC endpoint policies
+- AWS Shield Advanced status
+
+## Risk Levels
+
+- **CRITICAL**: Immediate security concerns (e.g., unauthenticated endpoints)
+- **HIGH**: Significant security risks (e.g., SSRF vulnerabilities)
+- **MEDIUM**: Moderate security concerns (e.g., missing WAF protection)
+- **LOW**: Best practice violations (e.g., disabled tracing)
+- **INFO**: Informational findings (e.g., Shield Advanced status)
+
+## Module Overview
+
+### Core Modules
+
+- **`scanner.py`**: Main orchestration class that coordinates all scanning activities
+- **`aws_client.py`**: Manages AWS authentication and client creation
+- **`permissions.py`**: Checks IAM permissions for required services
+- **`waf_manager.py`**: Handles WAF-related operations and optimizations
+
+### Analyzer Modules
+
+- **`rest_api.py`**: Analyzes REST API Gateways for security issues
+- **`http_api.py`**: Analyzes HTTP API Gateways for security issues  
+- **`infrastructure.py`**: Analyzes supporting infrastructure components
+
+### Utility Modules
+
+- **`config.py`**: Centralized configuration and constants
+- **`utils.py`**: Common utility functions for security analysis
+- **`output.py`**: Handles result formatting and export functionality
+
+## Contributing
+
+When adding new security checks:
+
+1. Add the check logic to the appropriate analyzer module
+2. Update the corresponding analyzer class
+3. Add any new utility functions to `utils.py`
+4. Update this README with the new check description
+
+## Requirements
+
+- Python 3.7+
+- boto3 >= 1.26.0
+- rich >= 12.0.0 (optional, for enhanced output)
+
+## License
+
+This project is licensed under the MIT License.: AWS API Attack Surface Scanner
+>>>>>>> Stashed changes
 
 [![Python Version](https://img.shields.io/badge/python-3.7%2B-blue.svg)](https://python.org)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
